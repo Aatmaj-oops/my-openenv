@@ -1,0 +1,131 @@
+version: "1.0.0"
+name: "DataRedact-v1"
+description: >
+  A real-world PII (Personally Identifiable Information) redaction environment
+  for training and evaluating privacy-preserving AI agents. The agent must
+  identify and redact sensitive data from realistic documents including medical
+  records, HR memos, legal filings, and server logs — without hallucinating
+  false positives.
+
+tags:
+  - privacy
+  - nlp
+  - security
+  - pii
+  - redaction
+
+reward_range: [0.0, 1.0]
+max_steps: 20
+
+reward_structure:
+  correct_redaction: "0.7 / total_pii_count  (partial credit, proportional)"
+  clean_submit:      "+0.3  (completion bonus when all PII removed)"
+  dirty_submit:      "+0.0  (no bonus if PII remains)"
+  false_positive:    "-0.05 (penalty for redacting non-PII text)"
+
+action_space:
+  type: "Discrete/Text"
+  schema: "Action"
+  fields:
+    action_type:
+      type: string
+      enum: [REDACT, SUBMIT]
+      required: true
+    target_text:
+      type: string
+      required: false
+      description: "Exact substring to redact. Required when action_type is REDACT."
+    label:
+      type: string
+      required: false
+      description: "PII category label (e.g., NAME, EMAIL, PHONE, ADDRESS, SSN)."
+
+observation_space:
+  schema: "Observation"
+  fields:
+    document_id:
+      type: string
+      description: "Stable UUID for the current episode."
+    content:
+      type: string
+      description: "Current document text with redactions applied so far."
+    remaining_pii_count:
+      type: integer
+      description: "Number of PII targets not yet redacted."
+    step_count:
+      type: integer
+      description: "Steps taken in the current episode."
+    done:
+      type: boolean
+      description: "Whether the episode has ended."
+    logs:
+      type: array
+      items: string
+      description: "Human-readable action history for this episode."
+
+tasks:
+  - id: "easy_001"
+    name: "Basic Contact Scrub"
+    difficulty: "easy"
+    pii_count: 2
+    categories: [NAME, EMAIL]
+
+  - id: "easy_002"
+    name: "Simple Bio Redaction"
+    difficulty: "easy"
+    pii_count: 2
+    categories: [NAME, EMAIL]
+
+  - id: "easy_003"
+    name: "Support Ticket Triage"
+    difficulty: "easy"
+    pii_count: 2
+    categories: [NAME, EMAIL]
+
+  - id: "med_001"
+    name: "Medical Intake Form"
+    difficulty: "medium"
+    pii_count: 4
+    categories: [NAME, DATE_OF_BIRTH, PHONE, ADDRESS]
+
+  - id: "med_002"
+    name: "HR Payroll Update"
+    difficulty: "medium"
+    pii_count: 3
+    categories: [NAME, PHONE, ADDRESS]
+
+  - id: "med_003"
+    name: "Customer Support Escalation"
+    difficulty: "medium"
+    pii_count: 3
+    categories: [NAME, PHONE, DATE_OF_BIRTH]
+
+  - id: "hard_001"
+    name: "Legal Discovery Leak"
+    difficulty: "hard"
+    pii_count: 4
+    categories: [NAME, ACCOUNT_NUMBER, SECURITY_KEY, ADDRESS]
+
+  - id: "hard_002"
+    name: "Server Log Debugging"
+    difficulty: "hard"
+    pii_count: 4
+    categories: [USERNAME, IP_ADDRESS, AUTH_TOKEN, NAME_FRAGMENT]
+
+  - id: "hard_003"
+    name: "Encrypted Communication Memo"
+    difficulty: "hard"
+    pii_count: 4
+    categories: [ALIAS, NAME, INTERNATIONAL_PHONE, GOVERNMENT_ID_FRAGMENT]
+
+api_endpoints:
+  list_tasks:    "GET  /tasks"
+  reset_episode: "POST /reset/{task_id}"
+  step_action:   "POST /step/{session_id}"
+  get_state:     "GET  /state/{session_id}"
+  health_check:  "GET  /health"
+
+deployment:
+  platform: "Hugging Face Spaces"
+  sdk: "docker"
+  port: 7860
