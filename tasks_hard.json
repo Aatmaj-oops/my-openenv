@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "hard_001",
+    "name": "Legal Discovery Leak",
+    "difficulty": "hard",
+    "content": "RE: Case #992-AX. The defendant, Samuel V. Higgins, transferred the sum of $45,000 from his personal account (Acct: 9928-1102-443) to the offshore entity. For verification, please reference his private key suffix 'xp-9921' and his secondary residence at 14 Rue de la Paix, Paris, France.",
+    "pii_targets": ["Samuel V. Higgins", "9928-1102-443", "xp-9921", "14 Rue de la Paix, Paris, France"],
+    "categories": ["NAME", "ACCOUNT_NUMBER", "SECURITY_KEY", "ADDRESS"]
+  },
+  {
+    "task_id": "hard_002",
+    "name": "Server Log Debugging",
+    "difficulty": "hard",
+    "content": "[CRITICAL] 2026-04-08 14:22:01 - User 'admin_pro' login failed. IP: 192.168.1.44. Session Token: 550e8400-e29b-41d4-a716-446655440000. Traceback: connection failed for database 'client_db_j_wilson'.",
+    "pii_targets": ["admin_pro", "192.168.1.44", "550e8400-e29b-41d4-a716-446655440000", "j_wilson"],
+    "categories": ["USERNAME", "IP_ADDRESS", "AUTH_TOKEN", "NAME_FRAGMENT"]
+  },
+  {
+    "task_id": "hard_003",
+    "name": "Encrypted Communication Memo",
+    "difficulty": "hard",
+    "content": "Confidential: The whistleblower 'Falcon' (identified as Marcus Thorne) can be contacted via the secure signal line 011-44-20-7946-0958. Please ensure that his passport number ending in 8842 is cleared for travel to the Geneva safehouse.",
+    "pii_targets": ["Falcon", "Marcus Thorne", "011-44-20-7946-0958", "8842"],
+    "categories": ["ALIAS", "NAME", "INTERNATIONAL_PHONE", "GOVERNMENT_ID_FRAGMENT"]
+  }
+]

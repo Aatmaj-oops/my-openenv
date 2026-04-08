@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "easy_001",
+    "name": "Basic Contact Scrub",
+    "difficulty": "easy",
+    "content": "Hello, my name is Alice Johnson and you can reach me at alice.j@freemail.com for the project details.",
+    "pii_targets": ["Alice Johnson", "alice.j@freemail.com"],
+    "categories": ["NAME", "EMAIL"]
+  },
+  {
+    "task_id": "easy_002",
+    "name": "Simple Bio Redaction",
+    "difficulty": "easy",
+    "content": "Staff Profile: Robert Smith joined the team in 2022. Contact: robert.smith@company.org.",
+    "pii_targets": ["Robert Smith", "robert.smith@company.org"],
+    "categories": ["NAME", "EMAIL"]
+  },
+  {
+    "task_id": "easy_003",
+    "name": "Support Ticket Triage",
+    "difficulty": "easy",
+    "content": "Ticket #404: Customer Kevin Hart is complaining about a billing error. His email is khart88@webnet.com.",
+    "pii_targets": ["Kevin Hart", "khart88@webnet.com"],
+    "categories": ["NAME", "EMAIL"]
+  }
+]

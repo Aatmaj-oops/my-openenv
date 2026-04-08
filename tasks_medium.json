@@ -1,0 +1,26 @@
+[
+  {
+    "task_id": "med_001",
+    "name": "Medical Intake Form",
+    "difficulty": "medium",
+    "content": "PATIENT RECORD: Status update for Maria Garcia (DOB: 12/05/1978). Patient requested a callback at 555-012-4455. Home address: 742 Evergreen Terrace, Springfield.",
+    "pii_targets": ["Maria Garcia", "12/05/1978", "555-012-4455", "742 Evergreen Terrace"],
+    "categories": ["NAME", "DATE_OF_BIRTH", "PHONE", "ADDRESS"]
+  },
+  {
+    "task_id": "med_002",
+    "name": "HR Payroll Update",
+    "difficulty": "medium",
+    "content": "INTERNAL MEMO: Please update the payroll records for David Chen. His updated banking phone is 202-555-0193. He resides at 123 Maple Street, Apt 4B.",
+    "pii_targets": ["David Chen", "202-555-0193", "123 Maple Street, Apt 4B"],
+    "categories": ["NAME", "PHONE", "ADDRESS"]
+  },
+  {
+    "task_id": "med_003",
+    "name": "Customer Support Escalation",
+    "difficulty": "medium",
+    "content": "URGENT: Customer Sarah Jenkins (ID: 99283) reports she cannot log in. She provided an alternative contact number 415-555-2671 and confirmed her birth date as January 22, 1995.",
+    "pii_targets": ["Sarah Jenkins", "415-555-2671", "January 22, 1995"],
+    "categories": ["NAME", "PHONE", "DATE_OF_BIRTH"]
+  }
+]
